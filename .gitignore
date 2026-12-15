@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno privadas
+.env
+.env.*
+!.env.example
+
+# Compilaciones
+dist/
+build/
+.next/
+
+# Logs
+*.log
+
+# Editores
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
