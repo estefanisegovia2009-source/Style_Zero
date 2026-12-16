@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import InstalarApp from "../components/InstalarApp";
 
 import {
   ArrowRight,
@@ -128,6 +128,10 @@ function Inicio() {
             </Link>
           )}
 
+          {/* INSTALAR APLICACIÓN */}
+
+          <InstalarApp />
+
           <p>
             Reservá tu turno en Style ZerØ y elegí el
             servicio que mejor va con vos.
@@ -230,20 +234,6 @@ function Inicio() {
 
       )}
 
-      {/* PIE DE PÁGINA */}
-
-      <footer className="inicio-footer">
-
-        <strong>Style ZerØ</strong>
-
-        <p>BARBER STUDIO · BUENOS AIRES</p>
-
-        <small>
-          © {new Date().getFullYear()} Style ZerØ.
-          Todos los derechos reservados.
-        </small>
-
-      </footer>
 
     </main>
   );
