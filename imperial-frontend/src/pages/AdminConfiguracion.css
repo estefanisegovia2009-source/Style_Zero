@@ -1,0 +1,298 @@
+.configuracion-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #111827;
+}
+
+.configuracion-page * {
+  box-sizing: border-box;
+}
+
+.configuracion-form {
+  display: grid;
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.config-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 4px 15px #00000004;
+}
+
+.config-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.config-titulo svg {
+  flex-shrink: 0;
+  color: #374151;
+}
+
+.config-titulo h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.config-card p {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* DÍAS */
+
+.config-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* HORARIOS */
+
+.config-horarios {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.config-opcion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 48px;
+  padding: 12px 6px;
+  border-radius: 11px;
+  border: 1px solid #e5e7eb;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.config-opcion.activa {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+.config-opcion:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.config-opcion:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.config-info {
+  margin-top: 16px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* BLOQUEAR FECHAS */
+
+.config-fecha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.config-fecha input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.config-agregar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 11px;
+  background: #111827;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.config-lista {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.config-fecha-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  background: #f9fafb;
+  color: #374151;
+}
+
+.config-fecha-item span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.config-fecha-item button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 9px;
+  background: #fee2e2;
+  color: #dc2626;
+  cursor: pointer;
+}
+
+.config-fecha-item button:hover {
+  background: #fecaca;
+}
+
+.config-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 110px;
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px dashed #d1d5db;
+  border-radius: 12px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.config-aviso {
+  margin-top: 14px;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* GUARDAR CONFIGURACIÓN */
+
+.config-guardar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #111827;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.config-guardar:hover:not(:disabled) {
+  background: #263244;
+}
+
+.config-guardar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.configuracion-page button:focus-visible,
+.configuracion-page input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
+
+  .config-dias {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 768px) {
+
+  .configuracion-form {
+    gap: 16px;
+  }
+
+  .config-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .config-titulo h2 {
+    font-size: 18px;
+  }
+
+  .config-dias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .config-horarios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .config-opcion {
+    font-size: 13px;
+  }
+
+  .config-fecha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .config-fecha input,
+  .config-agregar {
+    width: 100%;
+  }
+
+}

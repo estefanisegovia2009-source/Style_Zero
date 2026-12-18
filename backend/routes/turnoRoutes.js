@@ -1,5 +1,9 @@
 const express = require("express");
 
+const verificarCliente = require(
+  "../middlewares/clienteAuthMiddleware"
+);
+
 const {
   obtenerDisponibilidad,
   crearTurno,
@@ -10,19 +14,41 @@ const {
 
 const router = express.Router();
 
-// Consultar horarios disponibles
+// AUTENTICACIÓN OPCIONAL
+
+function clienteOpcional(req, res, next) {
+  if (!req.headers.authorization) {
+    return next();
+  }
+
+  return verificarCliente(req, res, next);
+}
+
+// CONSULTAR DISPONIBILIDAD
+
 router.get("/disponibilidad", obtenerDisponibilidad);
 
-// Reservar un turno
-router.post("/turnos", crearTurno);
+// RESERVAR TURNO
 
-// Consultar una reserva
+router.post(
+  "/turnos",
+  clienteOpcional,
+  crearTurno
+);
+
+// CONSULTAR RESERVA
+
 router.get("/turnos/:token", obtenerTurno);
 
-// Modificar fecha y horario
+// MODIFICAR RESERVA
+
 router.put("/turnos/:token", modificarTurno);
 
-// Cancelar una reserva
-router.patch("/turnos/:token/cancelar", cancelarTurno);
+// CANCELAR RESERVA
+
+router.patch(
+  "/turnos/:token/cancelar",
+  cancelarTurno
+);
 
 module.exports = router;

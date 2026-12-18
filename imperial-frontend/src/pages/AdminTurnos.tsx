@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -8,16 +7,28 @@ import {
   Wallet,
   CheckCircle,
   CalendarX,
+  CalendarDays,
+  PlusCircle,
+  Users,
+  Menu,
+  X,
+  Scissors,
+  Package,
+  Settings,
+  LogOut,
 } from "lucide-react";
 
 import { supabase } from "../lib/supabase";
+
 import AdminSidebar from "../components/AdminSidebar";
 import AdminClientes from "./AdminClientes";
 import AdminNuevoTurno from "./AdminNuevoTurno";
 import AdminServicios from "./AdminServicios";
 import AdminProductos from "./AdminProductos";
+import AdminConfiguracion from "./AdminConfiguracion";
 
 import { toast } from "sonner";
+
 import "./AdminTurnos.css";
 
 const API = import.meta.env.VITE_API_URL || "/api";
@@ -69,12 +80,16 @@ function AdminTurnos() {
   const navigate = useNavigate();
 
   const [seccion, setSeccion] = useState("Mi agenda");
+  const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
+
   const [fecha, setFecha] = useState(obtenerHoy());
   const [turnos, setTurnos] = useState<Turno[]>([]);
   const [resumen, setResumen] = useState(resumenInicial);
+
   const [cargando, setCargando] = useState(true);
   const [autorizado, setAutorizado] = useState(false);
   const [guardando, setGuardando] = useState(false);
+
   const [version, setVersion] = useState(0);
   const [error, setError] = useState("");
 
@@ -85,6 +100,22 @@ function AdminTurnos() {
   const [nuevaHora, setNuevaHora] = useState("");
   const [horarios, setHorarios] = useState<string[]>([]);
   const [buscando, setBuscando] = useState(false);
+
+  // NAVEGACIÓN
+
+  function cambiarSeccion(nuevaSeccion: string) {
+    setSeccion(nuevaSeccion);
+    setMenuMovilAbierto(false);
+
+    if (
+      nuevaSeccion === "Mi agenda" ||
+      nuevaSeccion === "Ingresos"
+    ) {
+      setVersion((v) => v + 1);
+    }
+
+    window.scrollTo(0, 0);
+  }
 
   // FORMATO DE DINERO
 
@@ -154,7 +185,15 @@ function AdminTurnos() {
 
         if (controller.signal.aborted) return;
 
-        setTurnos(resultado.turnos);
+        // OCULTAR TURNOS CANCELADOS
+
+        setTurnos(
+          resultado.turnos.filter(
+            (turno: Turno) =>
+              turno.estado.trim().toUpperCase() !== "CANCELADO"
+          )
+        );
+
         setResumen(resultado.resumen);
         setAutorizado(true);
 
@@ -184,7 +223,7 @@ function AdminTurnos() {
 
   }, [fecha, version, navigate]);
 
-  // ACTUALIZACIÓN AUTOMÁTICA DE AGENDA
+  // ACTUALIZACIÓN AUTOMÁTICA
 
   useEffect(() => {
     if (
@@ -212,6 +251,7 @@ function AdminTurnos() {
       return;
     }
 
+    setMenuMovilAbierto(false);
     setAutorizado(false);
     setTurnos([]);
 
@@ -244,6 +284,16 @@ function AdminTurnos() {
         }
       );
 
+      // QUITAR TURNO CANCELADO INMEDIATAMENTE
+
+      if (estado === "CANCELADO") {
+        setTurnos((anteriores) =>
+          anteriores.filter(
+            (t) => t.id !== turno.id
+          )
+        );
+      }
+
       toast.success(resultado.mensaje);
 
       setVersion((v) => v + 1);
@@ -254,6 +304,7 @@ function AdminTurnos() {
           ? error.message
           : "No se pudo actualizar"
       );
+
     } finally {
       setGuardando(false);
     }
@@ -310,6 +361,7 @@ function AdminTurnos() {
       toast.error(
         "No se pudieron consultar los horarios"
       );
+
     } finally {
       setBuscando(false);
     }
@@ -355,12 +407,13 @@ function AdminTurnos() {
           ? error.message
           : "Error al reprogramar"
       );
+
     } finally {
       setGuardando(false);
     }
   }
 
-  // TARJETAS DE ESTADÍSTICAS
+  // ESTADÍSTICAS
 
   const tarjetas = [
     {
@@ -386,6 +439,39 @@ function AdminTurnos() {
       valor: resumen.cancelados,
       icono: CalendarX,
       color: "#dc2626",
+    },
+  ];
+
+  // OPCIONES DEL MENÚ MÓVIL
+
+  const opcionesMenu = [
+    {
+      nombre: "Mi agenda",
+      icono: CalendarDays,
+    },
+    {
+      nombre: "Nuevo turno",
+      icono: PlusCircle,
+    },
+    {
+      nombre: "Clientes",
+      icono: Users,
+    },
+    {
+      nombre: "Servicios y precios",
+      icono: Scissors,
+    },
+    {
+      nombre: "Productos",
+      icono: Package,
+    },
+    {
+      nombre: "Ingresos",
+      icono: Wallet,
+    },
+    {
+      nombre: "Configuración",
+      icono: Settings,
     },
   ];
 
@@ -415,40 +501,125 @@ function AdminTurnos() {
   return (
     <div className="admin-layout">
 
-      {/* MENÚ LATERAL */}
+      {/* ENCABEZADO PARA CELULARES */}
+
+      <header className="admin-mobile-header">
+
+        <div className="admin-mobile-brand">
+
+          <Scissors size={28} />
+
+          <div>
+            <strong>STYLE ZERØ</strong>
+            <small>Administración</small>
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          className="admin-mobile-toggle"
+          aria-label={
+            menuMovilAbierto
+              ? "Cerrar menú"
+              : "Abrir menú"
+          }
+          aria-expanded={menuMovilAbierto}
+          onClick={() =>
+            setMenuMovilAbierto((v) => !v)
+          }
+        >
+          {menuMovilAbierto ? (
+            <X size={26} />
+          ) : (
+            <Menu size={26} />
+          )}
+        </button>
+
+      </header>
+
+      {/* MENÚ DESPLEGABLE */}
+
+      {menuMovilAbierto && (
+        <>
+
+          <button
+            type="button"
+            className="admin-mobile-overlay"
+            aria-label="Cerrar menú"
+            onClick={() => setMenuMovilAbierto(false)}
+          />
+
+          <nav
+            className="admin-mobile-dropdown"
+            aria-label="Menú administrativo"
+          >
+
+            {opcionesMenu.map((opcion) => {
+              const Icono = opcion.icono;
+
+              return (
+                <button
+                  key={opcion.nombre}
+                  type="button"
+                  className={
+                    seccion === opcion.nombre
+                      ? "activo"
+                      : ""
+                  }
+                  onClick={() =>
+                    cambiarSeccion(opcion.nombre)
+                  }
+                >
+                  <Icono size={21} />
+
+                  {opcion.nombre}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              className="admin-mobile-logout"
+              onClick={cerrarSesion}
+            >
+              <LogOut size={21} />
+
+              Cerrar sesión
+            </button>
+
+          </nav>
+
+        </>
+      )}
+
+      {/* MENÚ LATERAL PARA COMPUTADORAS */}
 
       <AdminSidebar
         seccion={seccion}
-        cambiarSeccion={(nuevaSeccion) => {
-          setSeccion(nuevaSeccion);
-
-          if (
-            nuevaSeccion === "Mi agenda" ||
-            nuevaSeccion === "Ingresos"
-          ) {
-            setVersion((v) => v + 1);
-          }
-        }}
+        cambiarSeccion={cambiarSeccion}
         cerrarSesion={cerrarSesion}
       />
 
-      <main className="admin-main">
+      {/* CONTENIDO PRINCIPAL */}
 
-        {/* ENCABEZADO */}
+      <main className="admin-main">
 
         <header className="admin-header">
 
           <div>
             <small>STYLE ZERØ / Administración</small>
+
             <h1>{seccion}</h1>
           </div>
 
         </header>
 
-        {/* SECCIÓN MI AGENDA */}
+        {/* MI AGENDA */}
 
         {seccion === "Mi agenda" && (
           <>
+
             <p className="admin-subtitle">
               Gestioná los turnos de tu barbería.
             </p>
@@ -457,6 +628,7 @@ function AdminTurnos() {
 
               <input
                 type="date"
+                aria-label="Fecha de la agenda"
                 value={fecha}
                 disabled={guardando}
                 onChange={(e) => {
@@ -469,12 +641,13 @@ function AdminTurnos() {
               <button
                 className="admin-btn"
                 disabled={cargando || guardando}
-                onClick={() => setVersion((v) => v + 1)}
+                onClick={() =>
+                  setVersion((v) => v + 1)
+                }
               >
                 <RefreshCw size={18} />
 
                 Actualizar
-
               </button>
 
             </div>
@@ -514,12 +687,14 @@ function AdminTurnos() {
             </h2>
 
             {cargando && (
-              <p>Actualizando agenda...</p>
+              <p className="admin-subtitle">
+                Actualizando agenda...
+              </p>
             )}
 
             {!cargando && turnos.length === 0 && (
               <div className="admin-empty">
-                No tenés turnos para esta fecha.
+                No tenés turnos activos para esta fecha.
               </div>
             )}
 
@@ -554,8 +729,6 @@ function AdminTurnos() {
                 {turno.estado === "CONFIRMADO" && (
                   <div className="admin-acciones">
 
-                    {/* CONTACTAR CLIENTE */}
-
                     {turno.telefono && (
                       <a
                         className="admin-btn whatsapp"
@@ -567,8 +740,6 @@ function AdminTurnos() {
                       </a>
                     )}
 
-                    {/* MARCAR COMO REALIZADO */}
-
                     <button
                       className="admin-btn realizado"
                       disabled={guardando}
@@ -579,8 +750,6 @@ function AdminTurnos() {
                       Marcar realizado
                     </button>
 
-                    {/* REPROGRAMAR */}
-
                     <button
                       className="admin-btn reprogramar"
                       disabled={guardando}
@@ -590,8 +759,6 @@ function AdminTurnos() {
                     >
                       Reprogramar
                     </button>
-
-                    {/* CANCELAR */}
 
                     <button
                       className="admin-btn cancelar"
@@ -612,7 +779,7 @@ function AdminTurnos() {
           </>
         )}
 
-        {/* SECCIÓN NUEVO TURNO */}
+        {/* NUEVO TURNO */}
 
         {seccion === "Nuevo turno" && (
           <AdminNuevoTurno
@@ -624,28 +791,29 @@ function AdminTurnos() {
           />
         )}
 
-        {/* SECCIÓN CLIENTES */}
+        {/* CLIENTES */}
 
         {seccion === "Clientes" && (
           <AdminClientes />
         )}
 
-        {/* SECCIÓN SERVICIOS Y PRECIOS */}
+        {/* SERVICIOS Y PRECIOS */}
 
         {seccion === "Servicios y precios" && (
           <AdminServicios />
         )}
 
-        {/* SECCIÓN PRODUCTOS Y STOCK */}
+        {/* PRODUCTOS */}
 
         {seccion === "Productos" && (
           <AdminProductos />
         )}
 
-        {/* SECCIÓN INGRESOS */}
+        {/* INGRESOS */}
 
         {seccion === "Ingresos" && (
           <>
+
             <p className="admin-subtitle">
               Resumen de ingresos por fecha.
             </p>
@@ -654,6 +822,7 @@ function AdminTurnos() {
 
               <input
                 type="date"
+                aria-label="Fecha de ingresos"
                 value={fecha}
                 onChange={(e) => {
                   if (e.target.value) {
@@ -665,13 +834,13 @@ function AdminTurnos() {
               <button
                 className="admin-btn"
                 disabled={cargando}
-                onClick={() => setVersion((v) => v + 1)}
+                onClick={() =>
+                  setVersion((v) => v + 1)
+                }
               >
-
                 <RefreshCw size={18} />
 
                 Actualizar
-
               </button>
 
             </div>
@@ -685,13 +854,13 @@ function AdminTurnos() {
                   color="#2563eb"
                 />
 
-                <p>Ingresos previstos</p>
-
                 <h2>
                   {cargando
                     ? "..."
                     : dinero(resumen.ingresosPrevistos)}
                 </h2>
+
+                <p>Ingresos previstos</p>
 
               </article>
 
@@ -702,13 +871,13 @@ function AdminTurnos() {
                   color="#16a34a"
                 />
 
-                <p>Importe de cortes realizados</p>
-
                 <h2>
                   {cargando
                     ? "..."
                     : dinero(resumen.ingresosRealizados)}
                 </h2>
+
+                <p>Importe de cortes realizados</p>
 
               </article>
 
@@ -717,26 +886,92 @@ function AdminTurnos() {
           </>
         )}
 
-        {/* SECCIONES PENDIENTES */}
+        {/* CONFIGURACIÓN */}
 
-        {![
-          "Mi agenda",
-          "Ingresos",
-          "Clientes",
-          "Nuevo turno",
-          "Servicios y precios",
-          "Productos",
-        ].includes(seccion) && (
-          <div className="admin-empty">
-
-            <h2>{seccion}</h2>
-
-            <p>Próximamente disponible.</p>
-
-          </div>
+        {seccion === "Configuración" && (
+          <AdminConfiguracion />
         )}
 
       </main>
+
+      {/* MENÚ INFERIOR PARA CELULARES */}
+
+      <nav
+        className="admin-mobile-nav"
+        aria-label="Navegación rápida"
+      >
+
+        <button
+          type="button"
+          className={
+            seccion === "Mi agenda" ? "activo" : ""
+          }
+          onClick={() => cambiarSeccion("Mi agenda")}
+        >
+          <CalendarDays size={23} />
+
+          <span>Agenda</span>
+        </button>
+
+        <button
+          type="button"
+          className={
+            seccion === "Nuevo turno" ? "activo" : ""
+          }
+          onClick={() => cambiarSeccion("Nuevo turno")}
+        >
+          <PlusCircle size={23} />
+
+          <span>Nuevo</span>
+        </button>
+
+        <button
+          type="button"
+          className={
+            seccion === "Clientes" ? "activo" : ""
+          }
+          onClick={() => cambiarSeccion("Clientes")}
+        >
+          <Users size={23} />
+
+          <span>Clientes</span>
+        </button>
+
+        <button
+          type="button"
+          className={
+            seccion === "Ingresos" ? "activo" : ""
+          }
+          onClick={() => cambiarSeccion("Ingresos")}
+        >
+          <Wallet size={23} />
+
+          <span>Ingresos</span>
+        </button>
+
+        <button
+          type="button"
+          className={
+            menuMovilAbierto ||
+            [
+              "Servicios y precios",
+              "Productos",
+              "Configuración",
+            ].includes(seccion)
+              ? "activo"
+              : ""
+          }
+          aria-expanded={menuMovilAbierto}
+          onClick={() =>
+            setMenuMovilAbierto((v) => !v)
+          }
+        >
+          <Menu size={23} />
+
+          <span>Más</span>
+        </button>
+
+      </nav>
 
       {/* VENTANA PARA REPROGRAMAR TURNOS */}
 
@@ -756,9 +991,12 @@ function AdminTurnos() {
 
             <p>{turnoEditar.servicio}</p>
 
-            <label>Nueva fecha</label>
+            <label htmlFor="nueva-fecha">
+              Nueva fecha
+            </label>
 
             <input
+              id="nueva-fecha"
               type="date"
               value={nuevaFecha}
               min={obtenerHoy()}
@@ -800,8 +1038,6 @@ function AdminTurnos() {
               ))}
 
             </div>
-
-            {/* GUARDAR REPROGRAMACIÓN */}
 
             <button
               className="admin-btn realizado"

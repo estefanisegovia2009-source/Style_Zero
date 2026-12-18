@@ -1,4 +1,3 @@
-
 const pool = require("../config/db");
 
 // HORARIOS DE ATENCIÓN
@@ -77,7 +76,11 @@ async function obtenerTurnosAdmin(req, res) {
 
     return res.json({
       fecha,
-      turnos,
+
+      turnos: turnos.filter(
+        (turno) => turno.estado !== "CANCELADO"
+      ),
+
       resumen: {
         confirmados: confirmados.length,
         cancelados: cancelados.length,
@@ -149,6 +152,7 @@ async function cambiarEstadoTurno(req, res) {
         estado === "REALIZADO"
           ? "Corte registrado como realizado"
           : "Turno cancelado correctamente",
+
       turno: resultado.rows[0],
     });
 
@@ -222,6 +226,13 @@ async function reprogramarTurnoAdmin(req, res) {
     });
 
   } catch (error) {
+
+    if (error.message === "AGENDA_CERRADA") {
+      return res.status(409).json({
+        error: "La barbería no atiende en esa fecha u horario",
+      });
+    }
+
     if (error.code === "23505") {
       return res.status(409).json({
         error: "Ese horario ya está reservado",
@@ -248,6 +259,7 @@ async function obtenerClientes(req, res) {
              ORDER BY created_at DESC, id DESC
            )
          )[1] AS nombre,
+
          cliente_telefono AS telefono,
 
          COUNT(*)::int AS total_turnos,

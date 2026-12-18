@@ -1,8 +1,13 @@
-
 import { useEffect, useState } from "react";
 import { ArrowLeft, Clock, Check } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
+
+import {
+  obtenerToken,
+  peticionCliente,
+  cerrarSesionCliente,
+} from "../lib/clienteAuth";
 
 const API = import.meta.env.VITE_API_URL || "/api";
 
@@ -42,9 +47,24 @@ function Reservar() {
 
   const [versionServicios, setVersionServicios] = useState(0);
 
+  // SESIÓN DEL CLIENTE
+
+  const [tokenSesion] = useState(() => obtenerToken());
+
+  const [clienteRegistrado, setClienteRegistrado] = useState(false);
+
+  const [cargandoPerfil, setCargandoPerfil] = useState(
+    Boolean(tokenSesion)
+  );
+
+  const [errorPerfil, setErrorPerfil] = useState("");
+  const [versionPerfil, setVersionPerfil] = useState(0);
+
   const [notificaciones, setNotificaciones] = useState<{
     whatsappCliente?: string;
   }>({});
+
+  // FECHA ACTUAL EN ARGENTINA
 
   const partes = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Argentina/Buenos_Aires",
@@ -58,6 +78,68 @@ function Reservar() {
 
   const hoy =
     `${valorFecha("year")}-${valorFecha("month")}-${valorFecha("day")}`;
+
+  // CARGAR DATOS DEL CLIENTE REGISTRADO
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    if (!tokenSesion) {
+      setCargandoPerfil(false);
+      return;
+    }
+
+    async function cargarPerfil() {
+      setCargandoPerfil(true);
+      setErrorPerfil("");
+
+      try {
+
+        if (obtenerToken() !== tokenSesion) {
+          navigate("/login", { replace: true });
+          return;
+        }
+
+        const data = await peticionCliente("/perfil", {
+          signal: controller.signal,
+        });
+
+        if (controller.signal.aborted) return;
+
+        if (obtenerToken() !== tokenSesion) {
+          navigate("/login", { replace: true });
+          return;
+        }
+
+        setNombre(data.cliente.nombre);
+        setTelefono(data.cliente.telefono);
+        setClienteRegistrado(true);
+
+      } catch {
+        if (controller.signal.aborted) return;
+
+        if (!obtenerToken()) {
+          toast.error("Tu sesión venció. Iniciá sesión nuevamente");
+          navigate("/login", { replace: true });
+          return;
+        }
+
+        setErrorPerfil(
+          "No se pudieron cargar los datos de tu cuenta"
+        );
+
+      } finally {
+        if (!controller.signal.aborted) {
+          setCargandoPerfil(false);
+        }
+      }
+    }
+
+    cargarPerfil();
+
+    return () => controller.abort();
+
+  }, [navigate, tokenSesion, versionPerfil]);
 
   // CARGAR SERVICIOS DESDE SUPABASE
 
@@ -116,6 +198,7 @@ function Reservar() {
 
           toast.error("No se pudieron cargar los servicios");
         }
+
       } finally {
         if (!controller.signal.aborted) {
           setCargandoServicios(false);
@@ -190,6 +273,7 @@ function Reservar() {
           ? error.message
           : "Error de conexión"
       );
+
     } finally {
       setCargando(false);
     }
@@ -206,10 +290,34 @@ function Reservar() {
     setPaso(4);
   }
 
-  // CONFIRMAR RESERVA SIN EMAIL
+  // CONFIRMAR RESERVA
 
   async function confirmarTurno() {
-    if (cargando || !servicio) return;
+    if (
+      cargando ||
+      cargandoPerfil ||
+      errorPerfil ||
+      !servicio
+    ) {
+      return;
+    }
+
+    // COMPROBAR QUE LA SESIÓN SIGA SIENDO LA MISMA
+
+    const token = obtenerToken();
+
+    if (token !== tokenSesion) {
+      toast.error("Tu sesión cambió. Volvé a iniciar sesión");
+      navigate("/login", { replace: true });
+      return;
+    }
+
+    if (tokenSesion && !clienteRegistrado) {
+      toast.error("No se pudo verificar tu cuenta");
+      return;
+    }
+
+    // NORMALIZAR WHATSAPP
 
     const numero = telefono.replace(/[\s()-]/g, "");
 
@@ -234,12 +342,24 @@ function Reservar() {
     setCargando(true);
 
     try {
+
+      // ENVIAR TOKEN SI EL CLIENTE TIENE CUENTA
+
+      const headers = new Headers({
+        "Content-Type": "application/json",
+      });
+
+      if (token) {
+        headers.set(
+          "Authorization",
+          `Bearer ${token}`
+        );
+      }
+
       const res = await fetch(`${API}/turnos`, {
         method: "POST",
-
-        headers: {
-          "Content-Type": "application/json",
-        },
+        cache: "no-store",
+        headers,
 
         body: JSON.stringify({
           servicio_id: servicio.id,
@@ -250,7 +370,22 @@ function Reservar() {
         }),
       });
 
+      // SESIÓN VENCIDA
+
+      if (res.status === 401) {
+        if (obtenerToken() === token) {
+          cerrarSesionCliente();
+        }
+
+        toast.error("Tu sesión venció. Iniciá sesión nuevamente");
+
+        navigate("/login", { replace: true });
+        return;
+      }
+
       const data = await res.json();
+
+      // HORARIO OCUPADO
 
       if (res.status === 409) {
         setHora("");
@@ -276,7 +411,7 @@ function Reservar() {
 
       setNotificaciones(data.notificaciones || {});
 
-      // GUARDAR TOKEN PRIVADO
+      // GUARDAR TOKEN PRIVADO DE LA RESERVA
 
       setTokenGestion(
         data.turno?.token_gestion || ""
@@ -292,6 +427,7 @@ function Reservar() {
           ? error.message
           : "Error de conexión"
       );
+
     } finally {
       setCargando(false);
     }
@@ -327,6 +463,7 @@ function Reservar() {
           onClick={volver}
           className="round-button"
           disabled={cargando}
+          aria-label="Volver"
         >
           <ArrowLeft size={22} />
         </button>
@@ -355,6 +492,7 @@ function Reservar() {
 
         {paso === 1 && (
           <>
+
             <h2>Elegí tu servicio</h2>
 
             <p className="subtitle">
@@ -455,6 +593,7 @@ function Reservar() {
 
         {paso === 2 && (
           <>
+
             <h2>Elegí una fecha</h2>
 
             <p className="subtitle">
@@ -467,6 +606,7 @@ function Reservar() {
               value={fecha}
               min={hoy}
               disabled={cargando}
+              aria-label="Fecha de la reserva"
               onChange={(e) => setFecha(e.target.value)}
             />
 
@@ -487,6 +627,7 @@ function Reservar() {
 
         {paso === 3 && (
           <>
+
             <h2>Elegí un horario</h2>
 
             <p className="subtitle">
@@ -537,11 +678,74 @@ function Reservar() {
 
         {paso === 4 && (
           <>
-            <h2>Completá tus datos</h2>
+
+            <h2>
+              {clienteRegistrado
+                ? "Confirmá tus datos"
+                : "Completá tus datos"}
+            </h2>
 
             <p className="subtitle">
-              Usaremos estos datos para confirmar tu turno.
+
+              {clienteRegistrado
+                ? "Usaremos los datos guardados en tu cuenta."
+                : "Usaremos estos datos para confirmar tu turno."}
+
             </p>
+
+            {/* CARGANDO PERFIL */}
+
+            {cargandoPerfil && (
+              <p className="subtitle">
+                Cargando los datos de tu cuenta...
+              </p>
+            )}
+
+            {/* ERROR AL CARGAR PERFIL */}
+
+            {errorPerfil && (
+              <div>
+
+                <p
+                  className="subtitle"
+                  role="alert"
+                >
+                  {errorPerfil}
+                </p>
+
+                <button
+                  className="continue-button"
+                  onClick={() =>
+                    setVersionPerfil((v) => v + 1)
+                  }
+                >
+                  Reintentar
+                </button>
+
+              </div>
+            )}
+
+            {/* DATOS DEL CLIENTE REGISTRADO */}
+
+            {clienteRegistrado && (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  padding: "14px",
+                  marginBottom: "20px",
+                  borderRadius: "12px",
+                  background: "#dcfce7",
+                  color: "#166534",
+                  fontSize: "14px",
+                }}
+              >
+                <Check size={20} />
+
+                Sesión iniciada correctamente
+              </div>
+            )}
 
             <div className="form">
 
@@ -553,11 +757,17 @@ function Reservar() {
                   type="text"
                   className="input"
                   value={nombre}
-                  disabled={cargando}
+                  readOnly={clienteRegistrado}
+                  disabled={
+                    cargando ||
+                    cargandoPerfil ||
+                    Boolean(errorPerfil)
+                  }
                   onChange={(e) =>
                     setNombre(e.target.value)
                   }
                   placeholder="Tu nombre"
+                  autoComplete="name"
                 />
 
               </label>
@@ -570,16 +780,24 @@ function Reservar() {
                   type="tel"
                   className="input"
                   value={telefono}
-                  disabled={cargando}
+                  readOnly={clienteRegistrado}
+                  disabled={
+                    cargando ||
+                    cargandoPerfil ||
+                    Boolean(errorPerfil)
+                  }
                   onChange={(e) =>
                     setTelefono(e.target.value)
                   }
                   placeholder="11 1234 5678 o +5491112345678"
+                  autoComplete="tel"
                 />
 
               </label>
 
             </div>
+
+            {/* RESUMEN DE RESERVA */}
 
             {servicio && (
 
@@ -602,7 +820,14 @@ function Reservar() {
             <button
               className="continue-button"
               onClick={confirmarTurno}
-              disabled={cargando || !nombre.trim() || !telefono.trim()}
+              disabled={
+                cargando ||
+                cargandoPerfil ||
+                Boolean(errorPerfil) ||
+                !nombre.trim() ||
+                !telefono.trim() ||
+                Boolean(tokenSesion && !clienteRegistrado)
+              }
             >
               {cargando
                 ? "Confirmando..."
@@ -627,6 +852,22 @@ function Reservar() {
             <p>
               Tu turno en Style ZerØ fue reservado correctamente.
             </p>
+
+            {/* AVISO AL CLIENTE REGISTRADO */}
+
+            {clienteRegistrado && (
+              <p
+                style={{
+                  color: "#16a34a",
+                  fontWeight: 600,
+                  marginTop: "12px",
+                }}
+              >
+                Tu reserva quedó guardada en tu cuenta.
+              </p>
+            )}
+
+            {/* ESTADO DE NOTIFICACIÓN */}
 
             <p role="status">
 
@@ -656,6 +897,20 @@ function Reservar() {
 
             )}
 
+            {/* VER RESERVAS DE LA CUENTA */}
+
+            {clienteRegistrado && (
+
+              <button
+                className="continue-button"
+                style={{ marginTop: "12px" }}
+                onClick={() => navigate("/mis-turnos")}
+              >
+                Ver mis turnos
+              </button>
+
+            )}
+
             {/* GESTIONAR RESERVA */}
 
             {tokenGestion && (
@@ -663,6 +918,7 @@ function Reservar() {
 
                 <button
                   className="continue-button"
+                  style={{ marginTop: "12px" }}
                   onClick={() =>
                     navigate(
                       `/gestionar/${tokenGestion}?accion=modificar`
@@ -705,9 +961,11 @@ function Reservar() {
                   className="subtitle"
                   style={{ marginTop: "15px" }}
                 >
-                  Guardá este enlace para consultar, modificar
-                  o cancelar tu reserva cuando lo necesites.
-                  No lo compartas con otras personas.
+
+                  {clienteRegistrado
+                    ? "También podés gestionar tu reserva desde Mis turnos. No compartas el enlace privado con otras personas."
+                    : "Guardá este enlace para consultar, modificar o cancelar tu reserva cuando lo necesites. No lo compartas con otras personas."}
+
                 </p>
 
               </>

@@ -1,11 +1,27 @@
+/* =========================================
+   STYLE ZERO - PANEL ADMINISTRATIVO
+========================================= */
 
 .admin-layout {
   display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: none;
   min-height: 100vh;
   background: #f3f4f6;
   color: #111827;
   font-family: inherit;
 }
+
+.admin-layout,
+.admin-layout * {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   MENÚ LATERAL - COMPUTADORA
+========================================= */
 
 .admin-sidebar {
   width: 245px;
@@ -18,7 +34,7 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  overflow-y: auto;
 }
 
 .admin-logo {
@@ -78,13 +94,20 @@
   color: white;
 }
 
-.admin-main {
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.admin-layout > .admin-main {
+  display: block;
   flex: 1;
+  width: calc(100% - 245px);
   min-width: 0;
-  max-width: 1400px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 35px;
-  box-sizing: border-box;
+  text-align: left;
 }
 
 .admin-header {
@@ -95,17 +118,27 @@
 }
 
 .admin-header small {
+  font-size: 12px;
   color: #6b7280;
 }
 
 .admin-header h1 {
   font-size: 30px;
+  font-weight: 750;
   margin: 8px 0;
+  color: #111827;
 }
 
 .admin-subtitle {
   color: #6b7280;
+  font-size: 15px;
+  line-height: 1.6;
 }
+
+
+/* =========================================
+   FILTROS
+========================================= */
 
 .admin-filtros {
   display: flex;
@@ -122,41 +155,63 @@
   background: white;
   color: #111827;
   font: inherit;
+  min-width: 0;
 }
 
-.admin-stats {
+
+/* =========================================
+   ESTADÍSTICAS
+========================================= */
+
+.admin-layout .admin-stats {
+  width: 100%;
   display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 30px;
 }
 
 .admin-stat-card {
+  min-width: 0;
   background: white;
   padding: 22px;
   border-radius: 16px;
+  border: 1px solid #edf0f4;
   box-shadow: 0 3px 15px #00000006;
 }
 
 .admin-stat-card p {
   color: #6b7280;
   font-size: 13px;
+  line-height: 1.4;
   margin: 12px 0 5px;
 }
 
 .admin-stat-card h2 {
   font-size: 25px;
+  font-weight: 750;
   margin: 0;
+  color: #111827;
+  overflow-wrap: anywhere;
 }
 
 .admin-section-title {
+  font-size: 22px;
   margin-bottom: 18px;
+  color: #111827;
 }
 
-.admin-turno {
+
+/* =========================================
+   TARJETAS DE TURNOS
+========================================= */
+
+.admin-layout .admin-turno {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
   background: white;
-  border-radius: 15px;
+  border-radius: 16px;
   border-left: 5px solid #16a34a;
   padding: 22px;
   margin-bottom: 15px;
@@ -187,8 +242,26 @@
   margin: 5px 0;
 }
 
+.admin-turno h2 {
+  font-size: 23px;
+  color: #111827;
+}
+
+.admin-turno h3 {
+  font-size: 18px;
+  color: #111827;
+}
+
 .admin-turno p {
   color: #4b5563;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-turno strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 17px;
 }
 
 .admin-estado {
@@ -210,6 +283,11 @@
   color: #1d4ed8;
 }
 
+
+/* =========================================
+   BOTONES
+========================================= */
+
 .admin-acciones {
   display: flex;
   flex-wrap: wrap;
@@ -223,14 +301,17 @@
   justify-content: center;
   gap: 8px;
   padding: 12px 16px;
+  min-height: 40px;
   border: none;
-  border-radius: 9px;
+  border-radius: 10px;
   background: #111827;
   color: white;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
+  text-align: center;
   transition: opacity 0.2s;
 }
 
@@ -245,10 +326,12 @@
 
 .admin-btn.whatsapp {
   background: #16a34a;
+  color: white;
 }
 
 .admin-btn.realizado {
   background: #2563eb;
+  color: white;
 }
 
 .admin-btn.reprogramar {
@@ -261,7 +344,13 @@
   color: #b91c1c;
 }
 
-.admin-empty {
+
+/* =========================================
+   ESTADOS VACÍOS Y CARGA
+========================================= */
+
+.admin-layout .admin-empty {
+  width: 100%;
   background: white;
   padding: 40px 20px;
   border-radius: 16px;
@@ -273,9 +362,15 @@
   min-height: 100vh;
   display: grid;
   place-content: center;
+  gap: 15px;
   text-align: center;
   padding: 20px;
 }
+
+
+/* =========================================
+   VENTANA DE REPROGRAMACIÓN
+========================================= */
 
 .admin-modal-fondo {
   position: fixed;
@@ -299,7 +394,7 @@
   display: flex;
   flex-direction: column;
   gap: 13px;
-  box-sizing: border-box;
+  color: #111827;
 }
 
 .admin-modal h2,
@@ -307,9 +402,14 @@
   margin: 0;
 }
 
+.admin-modal label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .admin-horarios {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -327,118 +427,15 @@
   color: white;
 }
 
-@media (max-width: 768px) {
-  .admin-layout {
-    flex-direction: column;
-  }
-
-  .admin-sidebar {
-    width: 100%;
-    height: auto;
-    position: static;
-    padding: 15px;
-  }
-
-  .admin-logo {
-    padding: 5px 0 15px;
-  }
-
-  .admin-menu {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 8px;
-  }
-
-  .admin-menu-item {
-    width: auto;
-    white-space: nowrap;
-    padding: 12px;
-  }
-
-  .admin-logout {
-    width: auto;
-    align-self: flex-end;
-  }
-
-  .admin-main {
-    width: 100%;
-    padding: 20px 15px;
-  }
-
-  .admin-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .admin-stat-card {
-    padding: 15px;
-  }
-
-  .admin-stat-card h2 {
-    font-size: 22px;
-  }
-
-  .admin-acciones .admin-btn {
-    flex: 1 1 40%;
-  }
+.admin-hora:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-/* Corrección del ancho del panel administrativo */
 
-.admin-layout {
-  width: 100%;
-  max-width: none;
-  display: flex;
-  align-items: flex-start;
-}
-
-.admin-layout > .admin-main {
-  display: block;
-  flex: 1;
-  width: calc(100% - 245px);
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-  padding: 35px;
-  text-align: left;
-}
-
-.admin-layout .admin-stats {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.admin-layout .admin-turno,
-.admin-layout .admin-empty {
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-}
-
-@media (max-width: 1100px) {
-  .admin-layout .admin-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .admin-layout {
-    flex-direction: column;
-  }
-
-  .admin-layout > .admin-main {
-    width: 100%;
-    padding: 20px 15px;
-  }
-
-  .admin-layout .admin-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* CLIENTES */
+/* =========================================
+   CLIENTES
+========================================= */
 
 .admin-buscador {
   display: flex;
@@ -453,6 +450,7 @@
 
 .admin-buscador input {
   width: 100%;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
@@ -463,7 +461,8 @@
 .admin-clientes-grid {
   display: grid;
   grid-template-columns: repeat(
-    auto-fit, minmax(min(260px, 100%), 1fr)
+    auto-fit,
+    minmax(min(260px, 100%), 1fr)
   );
   gap: 20px;
 }
@@ -505,7 +504,10 @@
   padding-top: 12px;
 }
 
-/* NUEVO TURNO */
+
+/* =========================================
+   FORMULARIO DE NUEVO TURNO
+========================================= */
 
 .admin-form-card {
   display: flex;
@@ -517,7 +519,6 @@
   background: white;
   padding: 30px;
   border-radius: 18px;
-  box-sizing: border-box;
 }
 
 .admin-form-card h2 {
@@ -533,13 +534,13 @@
 .admin-form-card input,
 .admin-form-card select {
   width: 100%;
+  min-width: 0;
   padding: 14px;
   border: 1px solid #d1d5db;
   border-radius: 10px;
   background: white;
   color: #111827;
   font: inherit;
-  box-sizing: border-box;
 }
 
 .admin-resumen-reserva {
@@ -549,17 +550,10 @@
   margin-top: 10px;
 }
 
-@media (max-width: 768px) {
-  .admin-form-card {
-    padding: 18px;
-  }
 
-  .admin-clientes-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* SERVICIOS Y PRECIOS */
+/* =========================================
+   SERVICIOS Y PRECIOS
+========================================= */
 
 .admin-servicios-grid {
   display: grid;
@@ -634,12 +628,554 @@
   color: #b91c1c;
 }
 
-@media (max-width: 768px) {
-  .admin-servicios-grid {
-    grid-template-columns: 1fr;
+
+/* =========================================
+   ELEMENTOS EXCLUSIVOS PARA CELULARES
+========================================= */
+
+.admin-mobile-header,
+.admin-mobile-nav,
+.admin-mobile-dropdown,
+.admin-mobile-overlay {
+  display: none;
+}
+
+
+/* =========================================
+   TABLETS Y PANTALLAS MEDIANAS
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .admin-layout .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .admin-servicio-card {
-    padding: 20px;
+}
+
+
+/* =========================================
+   DISEÑO RESPONSIVE PARA CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+
+  .admin-layout {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #f3f4f6;
+    padding-bottom: calc(
+      100px + env(safe-area-inset-bottom, 0px)
+    );
   }
+
+
+  /* OCULTAR MENÚ DE COMPUTADORA */
+
+  .admin-layout .admin-sidebar {
+    display: none;
+  }
+
+
+  /* ENCABEZADO MÓVIL */
+
+  .admin-mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    width: 100%;
+    padding: 16px 18px;
+    padding-top: calc(
+      16px + env(safe-area-inset-top, 0px)
+    );
+    background: #111827;
+    color: white;
+    box-shadow: 0 3px 12px #00000015;
+  }
+
+  .admin-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .admin-mobile-brand strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .admin-mobile-brand small {
+    display: block;
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 3px;
+  }
+
+  .admin-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: #263142;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+
+  /* FONDO DEL MENÚ DESPLEGABLE */
+
+  .admin-mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #00000055;
+    border: none;
+    z-index: 180;
+    width: 100%;
+    height: 100%;
+  }
+
+
+  /* MENÚ DESPLEGABLE */
+
+  .admin-mobile-dropdown {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: calc(
+      86px + env(safe-area-inset-top, 0px)
+    );
+    left: 12px;
+    right: 12px;
+    z-index: 210;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 16px;
+    padding: 12px;
+    gap: 5px;
+    max-height: calc(100vh - 190px);
+    max-height: calc(100dvh - 190px);
+    overflow-y: auto;
+    box-shadow: 0 15px 40px #00000040;
+  }
+
+  .admin-mobile-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .admin-mobile-dropdown button:hover,
+  .admin-mobile-dropdown button.activo {
+    background: #374151;
+  }
+
+  .admin-mobile-dropdown .admin-mobile-logout {
+    color: #fca5a5;
+    border-top: 1px solid #374151;
+    margin-top: 8px;
+  }
+
+
+  /* CONTENIDO PRINCIPAL */
+
+  .admin-layout > .admin-main {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 24px 16px;
+    text-align: left;
+  }
+
+  .admin-layout .admin-header {
+    margin-bottom: 5px;
+  }
+
+  .admin-layout .admin-header small {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+  }
+
+  .admin-layout .admin-header h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 750;
+    margin: 10px 0;
+  }
+
+  .admin-layout .admin-subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0 20px;
+  }
+
+
+  /* FECHA Y ACTUALIZACIÓN */
+
+  .admin-layout .admin-filtros {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 10px;
+    margin: 20px 0;
+    width: 100%;
+  }
+
+  .admin-layout .admin-filtros input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 12px;
+    background: white;
+  }
+
+  .admin-layout .admin-filtros .admin-btn {
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+
+  /* TARJETAS DE ESTADÍSTICAS */
+
+  .admin-layout .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .admin-layout .admin-stat-card {
+    min-width: 0;
+    min-height: 125px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e9edf2;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #00000005;
+  }
+
+  .admin-layout .admin-stat-card svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .admin-layout .admin-stat-card p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 12px 0 7px;
+    color: #6b7280;
+  }
+
+  .admin-layout .admin-stat-card h2 {
+    font-size: clamp(18px, 5vw, 25px);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+
+
+  /* TÍTULO DE TURNOS */
+
+  .admin-layout .admin-section-title {
+    font-size: 21px;
+    margin: 25px 0 16px;
+    font-weight: 700;
+  }
+
+
+  /* TARJETAS DE TURNOS */
+
+  .admin-layout .admin-turno {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+    border-left-width: 5px;
+    box-shadow: 0 4px 15px #00000008;
+  }
+
+  .admin-layout .admin-turno-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .admin-layout .admin-turno-header h2 {
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0;
+  }
+
+  .admin-layout .admin-turno h3 {
+    font-size: 17px;
+    margin: 8px 0;
+  }
+
+  .admin-layout .admin-turno p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #64748b;
+    margin: 5px 0;
+  }
+
+  .admin-layout .admin-turno strong {
+    display: block;
+    font-size: 19px;
+    margin-top: 12px;
+  }
+
+  .admin-layout .admin-estado {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 8px 11px;
+    border-radius: 50px;
+  }
+
+
+  /* BOTONES DE GESTIÓN */
+
+  .admin-layout .admin-acciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .admin-layout .admin-acciones .admin-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 8px;
+    border-radius: 11px;
+    text-align: center;
+  }
+
+  .admin-layout .admin-acciones .whatsapp {
+    grid-column: 1 / -1;
+    background: #16a34a;
+  }
+
+  .admin-layout .admin-acciones .realizado {
+    grid-column: 1 / -1;
+    background: #2563eb;
+  }
+
+  .admin-layout .admin-acciones .reprogramar {
+    background: #e5e7eb;
+    color: #111827;
+  }
+
+  .admin-layout .admin-acciones .cancelar {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+
+  /* MENÚ INFERIOR FIJO */
+
+  .admin-mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: #111827;
+    color: white;
+    padding: 10px 6px;
+    padding-bottom: calc(
+      10px + env(safe-area-inset-bottom, 0px)
+    );
+    border-top: 1px solid #374151;
+    box-shadow: 0 -4px 20px #00000015;
+  }
+
+  .admin-mobile-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    padding: 8px 3px;
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .admin-mobile-nav button span {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .admin-mobile-nav button.activo {
+    background: #293548;
+    color: white;
+  }
+
+
+  /* FORMULARIOS */
+
+  .admin-layout .admin-form-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .admin-layout .admin-form-card input,
+  .admin-layout .admin-form-card select,
+  .admin-layout .admin-buscador input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .admin-layout .admin-form-card .admin-btn {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+
+  /* CLIENTES Y SERVICIOS */
+
+  .admin-layout .admin-clientes-grid,
+  .admin-layout .admin-servicios-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .admin-layout .admin-cliente-card,
+  .admin-layout .admin-servicio-card {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+
+  /* VENTANA DE REPROGRAMACIÓN */
+
+  .admin-layout .admin-modal-fondo {
+    padding: 15px;
+    z-index: 1000;
+  }
+
+  .admin-layout .admin-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 85vh;
+    max-height: 85dvh;
+    padding: 22px;
+    border-radius: 20px;
+    overflow-y: auto;
+  }
+
+  .admin-layout .admin-modal input {
+    font-size: 16px;
+    min-height: 46px;
+  }
+
+  .admin-layout .admin-modal .admin-btn {
+    min-height: 46px;
+    font-size: 15px;
+  }
+
+  .admin-layout .admin-horarios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-layout .admin-hora {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .admin-layout .admin-empty {
+    padding: 30px 20px;
+    font-size: 14px;
+    border-radius: 18px;
+  }
+
+}
+
+
+/* =========================================
+   CELULARES MUY PEQUEÑOS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .admin-layout > .admin-main {
+    padding: 20px 12px;
+  }
+
+  .admin-layout .admin-stat-card {
+    padding: 12px;
+  }
+
+  .admin-layout .admin-stat-card p {
+    font-size: 11px;
+  }
+
+  .admin-layout .admin-turno {
+    padding: 14px;
+  }
+
+  .admin-layout .admin-acciones .admin-btn {
+    font-size: 12px;
+  }
+
+  .admin-mobile-nav button span {
+    font-size: 10px;
+  }
+
+  .admin-layout .admin-filtros {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
 }

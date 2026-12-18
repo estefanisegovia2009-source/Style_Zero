@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import InstalarApp from "../components/InstalarApp";
+import { obtenerToken } from "../lib/clienteAuth";
 
 import {
   ArrowRight,
   MapPin,
-  ShoppingBag,
   Package,
+  UserRound,
 } from "lucide-react";
+
+import "./Inicio.css";
 
 const API = import.meta.env.VITE_API_URL || "/api";
 
@@ -23,7 +27,9 @@ type Producto = {
 function Inicio() {
   const [productos, setProductos] = useState<Producto[]>([]);
 
-  // CARGAR PRODUCTOS ACTIVOS
+  const sesionIniciada = Boolean(obtenerToken());
+
+  // CARGAR PRODUCTOS
 
   useEffect(() => {
     const controller = new AbortController();
@@ -65,153 +71,156 @@ function Inicio() {
   const hayProductos = productos.length > 0;
 
   return (
-    <main className="inicio-page">
+    <main className="sz-home">
 
       {/* ENCABEZADO */}
 
-      <header className="inicio-header">
+      <header className="sz-header">
 
-        <div className="brand">
+        <div className="sz-brand">
 
-          <span className="brand-main">
+          <span className="sz-brand-main">
             Style ZerØ
           </span>
 
-          <span className="brand-sub">
+          <span className="sz-brand-sub">
             BARBER STUDIO
           </span>
 
         </div>
 
-        <a
-          className="location-button"
-          href="https://maps.app.goo.gl/dhrQK5jfZaMcPRLp8"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Ver ubicación de Style ZerØ en Google Maps"
+        <Link
+          to={sesionIniciada ? "/mi-cuenta" : "/login"}
+          className="sz-account"
         >
-          <MapPin size={20} />
-        </a>
+          <UserRound size={21} />
+
+          <span>
+            {sesionIniciada
+              ? "Mi cuenta"
+              : "Iniciar sesión"}
+          </span>
+        </Link>
 
       </header>
 
       {/* SECCIÓN PRINCIPAL */}
 
-      <section className="hero-section">
+      <section className="sz-hero">
 
-        <span className="hero-label">
+        <span className="sz-hero-label">
           BARBERÍA · BUENOS AIRES
         </span>
 
-        <div className="hero-actions">
+        <h1>Tu estilo comienza acá.</h1>
 
-          <Link
-            to="/reservar"
-            className="btn-primary"
+        <p>
+          Cortes, diseño y barba.
+        </p>
+
+        {/* RESERVAR */}
+
+        <Link
+          to="/reservar"
+          className="sz-reservar"
+        >
+          Reservar turno
+
+          <ArrowRight size={22} />
+        </Link>
+
+        {/* ACCESOS SECUNDARIOS */}
+
+        <div className="sz-accesos">
+
+          <a
+            className="sz-ubicacion"
+            href="https://maps.app.goo.gl/dhrQK5jfZaMcPRLp8"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            Reservar turno
-            <ArrowRight size={22} />
-          </Link>
+            <MapPin size={18} />
 
-          {/* MOSTRAR BOTÓN SOLO SI HAY PRODUCTOS */}
+            Ubicación
+          </a>
 
-          {hayProductos && (
-            <Link
-              to="/productos"
-              className="inicio-btn-productos"
-            >
-              <ShoppingBag size={21} />
-
-              Ver productos
-
-              <ArrowRight size={20} />
-            </Link>
-          )}
-
-          {/* INSTALAR APLICACIÓN */}
-
-          <InstalarApp />
-
-          <p>
-            Reservá tu turno en Style ZerØ y elegí el
-            servicio que mejor va con vos.
-            Cortes, diseño y barba.
-          </p>
+          <div className="sz-install">
+            <InstalarApp />
+          </div>
 
         </div>
 
       </section>
 
-      {/* MOSTRAR SECCIÓN SOLO SI HAY PRODUCTOS */}
+      {/* PRODUCTOS */}
 
       {hayProductos && (
 
-        <section className="inicio-productos">
+        <section className="sz-productos">
 
-          <div className="inicio-productos-titulo">
-
-            <span>STYLE ZERØ / SHOP</span>
+          <div className="sz-productos-header">
 
             <h2>Nuestros productos</h2>
 
-            <p>
-              Llevá el estilo de la barbería a tu casa.
-            </p>
+            <Link
+              to="/productos"
+              className="sz-ver-todos"
+            >
+              Ver todos
+
+              <ArrowRight size={17} />
+            </Link>
 
           </div>
 
-          <div className="inicio-productos-grid">
+          <div className="sz-productos-grid">
 
             {productos.slice(0, 4).map((producto) => (
 
               <article
-                className="inicio-producto-card"
+                className="sz-producto-card"
                 key={producto.id}
               >
 
-                <div className="inicio-producto-imagen">
+                <div className="sz-producto-imagen">
 
                   {producto.imagen_url ? (
+
                     <img
                       src={producto.imagen_url}
                       alt={producto.nombre}
                       loading="lazy"
                     />
+
                   ) : (
-                    <Package size={50} />
+
+                    <Package size={42} />
+
                   )}
 
                 </div>
 
-                <div className="inicio-producto-contenido">
+                <div className="sz-producto-contenido">
 
                   <h3>{producto.nombre}</h3>
 
-                  <p>{producto.descripcion}</p>
-
-                  <strong>
+                  <strong className="sz-producto-precio">
                     ${Number(producto.precio).toLocaleString("es-AR")}
                   </strong>
 
                   <span
                     className={
                       producto.stock > 0
-                        ? "inicio-stock-disponible"
-                        : "inicio-stock-agotado"
+                        ? "sz-stock disponible"
+                        : "sz-stock agotado"
                     }
                   >
+
                     {producto.stock > 0
                       ? "Disponible"
                       : "Agotado"}
-                  </span>
 
-                  <Link
-                    to="/productos"
-                    className="inicio-producto-link"
-                  >
-                    Ver catálogo
-                    <ArrowRight size={17} />
-                  </Link>
+                  </span>
 
                 </div>
 
@@ -221,19 +230,9 @@ function Inicio() {
 
           </div>
 
-          <Link
-            to="/productos"
-            className="inicio-ver-todos"
-          >
-            Ver todos los productos
-
-            <ArrowRight size={20} />
-          </Link>
-
         </section>
 
       )}
-
 
     </main>
   );

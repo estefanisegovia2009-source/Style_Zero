@@ -1,0 +1,511 @@
+/* =========================================
+   STYLE ZERO - PÁGINA PRINCIPAL
+========================================= */
+
+.sz-home {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(
+    145deg,
+    #111725,
+    #192230
+  );
+  color: #ffffff;
+  padding: 0 24px 55px;
+  box-sizing: border-box;
+}
+
+.sz-home *,
+.sz-home *::before,
+.sz-home *::after {
+  box-sizing: border-box;
+}
+
+
+/* ENCABEZADO */
+
+.sz-header {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.sz-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sz-brand-main {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  white-space: nowrap;
+}
+
+.sz-brand-sub {
+  font-size: 10px;
+  color: #94a3b8;
+  letter-spacing: 4px;
+}
+
+.sz-account {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid #ffffff30;
+  border-radius: 50px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.sz-account:hover {
+  background: #ffffff12;
+}
+
+
+/* SECCIÓN PRINCIPAL */
+
+.sz-hero {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 75px 0 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sz-hero-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: #94a3b8;
+}
+
+.sz-hero h1 {
+  font-size: clamp(32px, 5vw, 55px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  margin: 25px 0 12px;
+  color: #ffffff;
+}
+
+.sz-hero p {
+  color: #94a3b8;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 30px;
+}
+
+
+/* BOTÓN RESERVAR */
+
+.sz-reservar {
+  width: 100%;
+  max-width: 390px;
+  min-height: 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  border-radius: 50px;
+  background: #eeeeee;
+  color: #111827;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.sz-reservar:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+
+/* ACCESOS SECUNDARIOS */
+
+.sz-accesos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.sz-ubicacion {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sz-ubicacion:hover {
+  color: #ffffff;
+}
+
+
+/* BOTÓN DE INSTALACIÓN COMPACTO */
+
+.sz-install:empty {
+  display: none;
+}
+
+.sz-install > div {
+  margin: 0 !important;
+}
+
+.sz-install button {
+  width: auto !important;
+  min-height: 44px;
+  padding: 8px 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+/* OCULTAR EL TEXTO ADICIONAL DE INSTALACIÓN */
+
+.sz-install p {
+  display: none;
+}
+
+
+/* SECCIÓN DE PRODUCTOS */
+
+.sz-productos {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 30px;
+  border-top: 1px solid #ffffff20;
+}
+
+.sz-productos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.sz-productos-header h2 {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sz-ver-todos {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sz-ver-todos:hover {
+  color: #ffffff;
+}
+
+
+/* GRILLA DE PRODUCTOS */
+
+.sz-productos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+
+/* TARJETAS */
+
+.sz-producto-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  border: 1px solid #ffffff15;
+  background: #1c2533;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+
+/* IMAGEN DEL PRODUCTO */
+
+.sz-producto-imagen {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e9edf1;
+  color: #94a3b8;
+  overflow: hidden;
+}
+
+.sz-producto-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+
+/* NOMBRE Y PRECIO ALINEADOS */
+
+.sz-producto-contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  text-align: left;
+}
+
+.sz-producto-contenido h3 {
+  width: 100%;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.sz-producto-precio {
+  display: block;
+  margin-top: auto;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sz-stock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+.sz-stock::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sz-stock.disponible {
+  color: #86efac;
+}
+
+.sz-stock.agotado {
+  color: #fca5a5;
+}
+
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .sz-productos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+  .sz-home {
+    padding: 0 16px 35px;
+  }
+
+  .sz-header {
+    padding: 21px 0;
+    gap: 10px;
+  }
+
+  .sz-brand-main {
+    font-size: 20px;
+    letter-spacing: 3px;
+  }
+
+  .sz-brand-sub {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .sz-account {
+    min-height: 44px;
+    padding: 10px 12px;
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .sz-account svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .sz-hero {
+    padding: 42px 0 36px;
+  }
+
+  .sz-hero-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  .sz-hero h1 {
+    font-size: 33px;
+    margin: 22px 0 12px;
+  }
+
+  .sz-hero p {
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .sz-reservar {
+    min-height: 58px;
+    font-size: 16px;
+  }
+
+  .sz-accesos {
+    gap: 18px;
+    margin-top: 14px;
+  }
+
+  .sz-ubicacion,
+  .sz-install button {
+    font-size: 13px !important;
+  }
+
+  .sz-productos {
+    padding-top: 24px;
+  }
+
+  .sz-productos-header {
+    margin-bottom: 18px;
+    gap: 10px;
+  }
+
+  .sz-productos-header h2 {
+    font-size: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .sz-ver-todos {
+    font-size: 12px;
+  }
+
+  .sz-productos-grid {
+    gap: 12px;
+  }
+
+  .sz-producto-card {
+    border-radius: 14px;
+  }
+
+  .sz-producto-contenido {
+    padding: 14px;
+  }
+
+  .sz-producto-contenido h3 {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .sz-producto-precio {
+    font-size: 21px;
+  }
+
+  .sz-stock {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+
+}
+
+
+/* CELULARES MUY PEQUEÑOS */
+
+@media (max-width: 360px) {
+
+  .sz-home {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .sz-brand-main {
+    font-size: 18px;
+  }
+
+  .sz-account {
+    padding: 10px;
+  }
+
+  .sz-account span {
+    font-size: 11px;
+  }
+
+  .sz-hero h1 {
+    font-size: 29px;
+  }
+
+  .sz-productos-header h2 {
+    font-size: 18px;
+  }
+
+  .sz-producto-contenido {
+    padding: 11px;
+  }
+
+  .sz-producto-precio {
+    font-size: 19px;
+  }
+
+}

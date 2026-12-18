@@ -16,9 +16,16 @@ const {
   crearTurno,
 } = require("../controllers/turnoController");
 
+const {
+  obtenerConfiguracion,
+  guardarConfiguracion,
+} = require("../controllers/configuracionController");
+
 const router = express.Router();
 
 router.use(verificarAdmin);
+
+// PERFIL
 
 router.get("/perfil", (req, res) => {
   res.set("Cache-Control", "no-store");
@@ -29,7 +36,9 @@ router.get("/perfil", (req, res) => {
 });
 
 // TURNOS
+
 router.get("/turnos", obtenerTurnosAdmin);
+
 router.post("/turnos", crearTurno);
 
 router.patch(
@@ -43,15 +52,30 @@ router.put(
 );
 
 // CLIENTES
+
 router.get("/clientes", obtenerClientes);
 
 // SERVICIOS Y PRECIOS
+
 router.get("/servicios", obtenerServiciosAdmin);
+
 router.post("/servicios", crearServicioAdmin);
 
 router.put(
   "/servicios/:id",
   actualizarServicioAdmin
+);
+
+// CONFIGURACIÓN
+
+router.get(
+  "/configuracion",
+  obtenerConfiguracion
+);
+
+router.put(
+  "/configuracion",
+  guardarConfiguracion
 );
 
 module.exports = router;

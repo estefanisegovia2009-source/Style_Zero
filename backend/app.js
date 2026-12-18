@@ -8,8 +8,14 @@ const pool = require("./config/db");
 const turnoRoutes = require("./routes/turnoRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const productoRoutes = require("./routes/productoRoutes");
+const clienteRoutes = require("./routes/clienteRoutes");
 
 const app = express();
+
+if (!process.env.CLIENTE_JWT_SECRET ||
+    process.env.CLIENTE_JWT_SECRET.length < 64) {
+  throw new Error("Falta configurar CLIENTE_JWT_SECRET");
+}
 
 // CONFIGURACIÓN
 
@@ -59,6 +65,10 @@ app.get("/api/servicios", async (_req, res) => {
     });
   }
 });
+
+// RUTAS DE CLIENTES
+
+app.use("/api/clientes", clienteRoutes);
 
 // RUTAS DE PRODUCTOS
 

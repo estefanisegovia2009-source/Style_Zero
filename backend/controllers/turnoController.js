@@ -1,4 +1,3 @@
-
 const pool = require("../config/db");
 
 const {
@@ -62,16 +61,6 @@ function fechaEsValida(fecha) {
   );
 }
 
-// COMPROBAR DÍAS CERRADOS
-
-function diaCerrado(fecha) {
-  const dia = new Date(
-    `${fecha}T00:00:00.000Z`
-  ).getUTCDay();
-
-  return dia === 0;
-}
-
 // COMPROBAR HORARIOS PASADOS
 
 function horaYaPaso(fecha, hora) {
@@ -99,6 +88,26 @@ function horaYaPaso(fecha, hora) {
   return totalTurno <= totalActual;
 }
 
+// CONSULTAR CONFIGURACIÓN DE LA BARBERÍA
+
+async function obtenerHorariosHabilitados(fecha) {
+  const resultado = await pool.query(
+    `SELECT horarios
+     FROM configuracion_agenda
+     WHERE id = 1
+       AND EXTRACT(DOW FROM $1::date)::integer = ANY(dias)
+       AND NOT ($1::date = ANY(fechas_bloqueadas))`,
+    [fecha]
+  );
+
+  const horariosConfigurados =
+    resultado.rows[0]?.horarios || [];
+
+  return HORARIOS.filter(
+    (hora) => horariosConfigurados.includes(hora)
+  );
+}
+
 // CONSULTAR DISPONIBILIDAD
 
 async function obtenerDisponibilidad(req, res) {
@@ -117,12 +126,21 @@ async function obtenerDisponibilidad(req, res) {
       });
     }
 
-    if (diaCerrado(fecha)) {
+    res.set("Cache-Control", "no-store");
+
+    // CONSULTAR HORARIOS HABILITADOS
+
+    const horariosHabilitados =
+      await obtenerHorariosHabilitados(fecha);
+
+    if (horariosHabilitados.length === 0) {
       return res.json({
         fecha,
         horarios: [],
       });
     }
+
+    // CONSULTAR HORARIOS OCUPADOS
 
     const resultado = await pool.query(
       `SELECT TO_CHAR(hora, 'HH24:MI') AS hora
@@ -137,7 +155,7 @@ async function obtenerDisponibilidad(req, res) {
       resultado.rows.map((fila) => fila.hora)
     );
 
-    let horarios = HORARIOS.filter(
+    let horarios = horariosHabilitados.filter(
       (hora) => !ocupados.has(hora)
     );
 
@@ -164,16 +182,30 @@ async function obtenerDisponibilidad(req, res) {
   }
 }
 
-// CREAR NUEVO TURNO SIN EMAIL
+// CREAR NUEVO TURNO
 
 async function crearTurno(req, res) {
   const {
     servicio_id,
     fecha,
     hora,
-    nombre,
-    telefono,
+    nombre: nombreInvitado,
+    telefono: telefonoInvitado,
   } = req.body || {};
+
+  // UTILIZAR DATOS DE LA CUENTA SI HAY SESIÓN
+
+  const nombre = req.cliente
+    ? req.cliente.nombre
+    : nombreInvitado;
+
+  const telefono = req.cliente
+    ? req.cliente.telefono
+    : telefonoInvitado;
+
+  const clienteCuentaId = req.cliente?.id ?? null;
+
+  // VALIDAR DATOS
 
   if (
     !servicio_id ||
@@ -219,12 +251,6 @@ async function crearTurno(req, res) {
     });
   }
 
-  if (diaCerrado(fecha)) {
-    return res.status(400).json({
-      error: "Los domingos la barbería está cerrada",
-    });
-  }
-
   if (!HORARIOS.includes(hora)) {
     return res.status(400).json({
       error: "El horario no es válido",
@@ -238,6 +264,17 @@ async function crearTurno(req, res) {
   }
 
   try {
+
+    // COMPROBAR CONFIGURACIÓN DE LA BARBERÍA
+
+    const horariosHabilitados =
+      await obtenerHorariosHabilitados(fecha);
+
+    if (!horariosHabilitados.includes(hora)) {
+      return res.status(409).json({
+        error: "La barbería no atiende en esa fecha u horario",
+      });
+    }
 
     // COMPROBAR SERVICIO ACTIVO
 
@@ -274,12 +311,13 @@ async function crearTurno(req, res) {
       });
     }
 
-    // GUARDAR RESERVA SIN CORREO ELECTRÓNICO
+    // GUARDAR RESERVA Y VINCULAR CUENTA DEL CLIENTE
 
     const resultado = await pool.query(
       `INSERT INTO turnos
          (
            usuario_id,
+           cliente_cuenta_id,
            barbero_id,
            servicio_id,
            fecha,
@@ -291,6 +329,7 @@ async function crearTurno(req, res) {
          )
        SELECT
          NULL,
+         $6,
          1,
          id,
          $2::date,
@@ -309,6 +348,7 @@ async function crearTurno(req, res) {
         hora,
         nombre.trim(),
         telefono,
+        clienteCuentaId,
       ]
     );
 
@@ -365,6 +405,8 @@ async function crearTurno(req, res) {
       }
     });
 
+    res.set("Cache-Control", "no-store");
+
     return res.status(201).json({
       mensaje: "Turno reservado correctamente",
       turno,
@@ -377,13 +419,20 @@ async function crearTurno(req, res) {
     });
 
   } catch (error) {
-    console.error("Error al crear el turno:", error);
+
+    if (error.message === "AGENDA_CERRADA") {
+      return res.status(409).json({
+        error: "La barbería no atiende en esa fecha u horario",
+      });
+    }
 
     if (error.code === "23505") {
       return res.status(409).json({
         error: "Ese horario acaba de ser reservado",
       });
     }
+
+    console.error("Error al crear el turno:", error);
 
     return res.status(500).json({
       error: "Error al crear el turno",
@@ -450,7 +499,6 @@ async function obtenerTurno(req, res) {
 
 async function modificarTurno(req, res) {
   const { token } = req.params;
-
   const { fecha, hora } = req.body || {};
 
   if (!tokenEsValido(token)) {
@@ -480,13 +528,19 @@ async function modificarTurno(req, res) {
     });
   }
 
-  if (diaCerrado(fecha)) {
-    return res.status(400).json({
-      error: "La barbería está cerrada ese día",
-    });
-  }
-
   try {
+
+    // VALIDAR HORARIOS CONFIGURADOS
+
+    const horariosHabilitados =
+      await obtenerHorariosHabilitados(fecha);
+
+    if (!horariosHabilitados.includes(hora)) {
+      return res.status(409).json({
+        error: "La barbería no atiende en esa fecha u horario",
+      });
+    }
+
     const resultado = await pool.query(
       `UPDATE turnos
        SET fecha = $1,
@@ -509,19 +563,28 @@ async function modificarTurno(req, res) {
       });
     }
 
+    res.set("Cache-Control", "no-store");
+
     return res.json({
       mensaje: "Turno modificado correctamente",
       turno: resultado.rows[0],
     });
 
   } catch (error) {
-    console.error("Error al modificar turno:", error);
+
+    if (error.message === "AGENDA_CERRADA") {
+      return res.status(409).json({
+        error: "La barbería no atiende en esa fecha u horario",
+      });
+    }
 
     if (error.code === "23505") {
       return res.status(409).json({
         error: "Ese horario ya está reservado",
       });
     }
+
+    console.error("Error al modificar turno:", error);
 
     return res.status(500).json({
       error: "Error al modificar el turno",
@@ -559,6 +622,8 @@ async function cancelarTurno(req, res) {
         error: "No se encontró un turno activo que se pueda cancelar",
       });
     }
+
+    res.set("Cache-Control", "no-store");
 
     return res.json({
       mensaje: "Turno cancelado correctamente",

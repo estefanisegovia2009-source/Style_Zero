@@ -1,0 +1,570 @@
+/* PÁGINAS DE CUENTA Y TURNOS */
+
+.cliente-page.cliente-turnos-page,
+.cliente-page.cliente-cuenta-page {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  padding: 90px 24px 50px;
+  background: radial-gradient(
+    ellipse at center,
+    #1c2533 0%,
+    #111827 75%
+  );
+  color: #f8fafc;
+  box-sizing: border-box;
+}
+
+.cliente-turnos-page *,
+.cliente-cuenta-page * {
+  box-sizing: border-box;
+}
+
+.cliente-turnos-page .cliente-volver,
+.cliente-cuenta-page .cliente-volver {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+}
+
+.cliente-turnos-page .cliente-turnos-card,
+.cliente-cuenta-page .cliente-cuenta-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.cliente-turnos-card .cliente-logo,
+.cliente-cuenta-card .cliente-logo {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+  border: 1px solid #344152;
+  background: #202a38;
+  color: #ffffff;
+}
+
+.cliente-turnos-card h1,
+.cliente-cuenta-card h1 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.cliente-turnos-card .cliente-subtitle {
+  text-align: center;
+  color: #9caabb;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+/* FILTROS */
+
+.cliente-turnos-page .cliente-filtros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #344152;
+  background: #192231;
+  border-radius: 14px;
+}
+
+.cliente-filtros button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #aab6c5;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cliente-filtros button.activo {
+  background: #f1f5f9;
+  color: #111827;
+}
+
+.cliente-filtros button:hover:not(.activo) {
+  background: #263244;
+  color: #ffffff;
+}
+
+/* BARRA DE RESERVAS */
+
+.cliente-turnos-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 18px 0;
+  color: #9caabb;
+  font-size: 13px;
+}
+
+.cliente-turnos-page .cliente-actualizar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #344152;
+  border-radius: 8px;
+  background: transparent;
+  color: #c5ceda;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cliente-actualizar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* LISTADO */
+
+.cliente-turnos-lista {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+}
+
+/* TARJETAS DE RESERVAS */
+
+.cliente-turnos-page .cliente-turno {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px;
+  border: 1px solid #344152;
+  border-radius: 20px;
+  background: #1c2635;
+  color: #f8fafc;
+  text-align: left;
+}
+
+.cliente-turno-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  color: #9caabb;
+}
+
+/* ESTADOS */
+
+.cliente-turno .cliente-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cliente-turno .cliente-estado.confirmado {
+  background: #193c30;
+  color: #86efac;
+}
+
+.cliente-turno .cliente-estado.realizado {
+  background: #1d3557;
+  color: #93c5fd;
+}
+
+.cliente-turno .cliente-estado.cancelado {
+  background: #492b32;
+  color: #fca5a5;
+}
+
+.cliente-turno h3 {
+  margin: 0 0 20px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* DATOS DEL TURNO */
+
+.cliente-turno-dato {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.cliente-turno-dato svg {
+  flex-shrink: 0;
+  color: #9caabb;
+}
+
+.cliente-turno-dato span {
+  text-transform: capitalize;
+}
+
+.cliente-turno-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 20px 0 0;
+  border-top: 1px solid #344152;
+}
+
+.cliente-turno-total span {
+  color: #9caabb;
+  font-size: 13px;
+}
+
+.cliente-turno .cliente-turno-precio {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+/* BOTONES DE LA RESERVA */
+
+.cliente-turno-acciones {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.cliente-turno-acciones button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #111827;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cliente-turno-acciones button.cancelar {
+  border: 1px solid #70424a;
+  background: transparent;
+  color: #fca5a5;
+}
+
+.cliente-turno-acciones button:hover {
+  opacity: 0.8;
+}
+
+.cliente-turno-acciones button.cancelar:hover {
+  background: #492b32;
+  opacity: 1;
+}
+
+/* SIN RESERVAS */
+
+.cliente-turno-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 160px;
+  padding: 28px 20px;
+  border: 1px dashed #344152;
+  border-radius: 18px;
+  background: #192231;
+  color: #9caabb;
+  text-align: center;
+}
+
+.cliente-turno-vacio h3 {
+  margin: 0;
+  color: #e5e7eb;
+  font-size: 17px;
+}
+
+.cliente-turno-vacio p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* NUEVA RESERVA */
+
+.cliente-turnos-page .cliente-nueva-reserva {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 15px;
+  margin-top: 22px;
+  border: 1px solid #344152;
+  border-radius: 12px;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cliente-nueva-reserva:hover {
+  background: #202a38;
+}
+
+/* MI CUENTA */
+
+.cliente-cuenta-page .cliente-marca {
+  display: block;
+  margin-bottom: 24px;
+  color: #9caabb;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.cliente-cuenta-page .cliente-perfil {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 18px;
+  margin-bottom: 12px;
+  border: 1px solid #344152;
+  border-radius: 14px;
+  background: #1c2635;
+  color: #cbd5e1;
+  text-align: left;
+}
+
+.cliente-perfil svg {
+  flex-shrink: 0;
+}
+
+.cliente-perfil div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cliente-perfil small {
+  color: #9caabb;
+  font-size: 12px;
+}
+
+.cliente-perfil strong {
+  color: #ffffff;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* PRÓXIMA RESERVA */
+
+.cliente-proximo-turno {
+  width: 100%;
+  padding: 20px;
+  margin: 12px 0 0;
+  border: 1px solid #315b48;
+  border-radius: 16px;
+  background: #1a3029;
+  text-align: left;
+}
+
+.cliente-proximo-estado {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #86efac;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cliente-proximo-turno h3 {
+  margin: 16px 0 12px;
+  color: #ffffff;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.cliente-proximo-datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.cliente-proximo-datos span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+/* OPCIONES DE CUENTA */
+
+.cliente-cuenta-page .cliente-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.cliente-cuenta-page .cliente-opciones button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 15px 18px;
+  border: 1px solid #344152;
+  border-radius: 13px;
+  background: #202a38;
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cliente-cuenta-page .cliente-opciones button span {
+  flex: 1;
+  text-align: left;
+}
+
+.cliente-cuenta-page .cliente-opciones button.cliente-opcion-principal {
+  background: #f1f5f9;
+  border-color: #f1f5f9;
+  color: #111827;
+}
+
+.cliente-cuenta-page .cliente-opciones button.cliente-salir {
+  background: transparent;
+  color: #fca5a5;
+}
+
+.cliente-cuenta-page .cliente-opciones button:hover {
+  opacity: 0.8;
+}
+
+/* ERRORES */
+
+.cliente-turnos-page .cliente-error,
+.cliente-cuenta-page .cliente-error {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #fca5a5;
+  margin: 12px 0;
+}
+
+/* ACCESIBILIDAD */
+
+.cliente-turnos-page button:focus-visible,
+.cliente-cuenta-page button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE PARA CELULARES */
+
+@media (max-width: 600px) {
+
+  .cliente-page.cliente-turnos-page,
+  .cliente-page.cliente-cuenta-page {
+    padding: 76px 18px 30px;
+  }
+
+  .cliente-turnos-page .cliente-volver,
+  .cliente-cuenta-page .cliente-volver {
+    top: 18px;
+    left: 18px;
+  }
+
+  .cliente-turnos-card h1,
+  .cliente-cuenta-card h1 {
+    font-size: 27px;
+  }
+
+  .cliente-turnos-card .cliente-logo,
+  .cliente-cuenta-card .cliente-logo {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+  }
+
+  .cliente-turnos-page .cliente-turno {
+    padding: 20px;
+    border-radius: 17px;
+  }
+
+  .cliente-filtros {
+    gap: 4px;
+  }
+
+  .cliente-filtros button {
+    font-size: 11px;
+    padding: 10px 3px;
+  }
+
+  .cliente-turno h3 {
+    font-size: 20px;
+  }
+
+  .cliente-turno .cliente-turno-precio {
+    font-size: 23px;
+  }
+
+  .cliente-proximo-turno {
+    padding: 18px;
+  }
+
+  .cliente-cuenta-page .cliente-perfil {
+    padding: 16px;
+  }
+
+}

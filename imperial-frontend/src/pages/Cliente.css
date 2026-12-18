@@ -1,0 +1,265 @@
+/* STYLE ZERO - CUENTAS DE CLIENTES */
+
+.cliente-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  box-sizing: border-box;
+  background: radial-gradient(
+    ellipse at center,
+    #202938,
+    #111827 75%
+  );
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px 40px;
+  position: relative;
+}
+
+.cliente-page * {
+  box-sizing: border-box;
+}
+
+.cliente-volver {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid #475569;
+  background: #ffffff08;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.cliente-card {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+
+.cliente-logo {
+  width: 78px;
+  height: 78px;
+  border-radius: 24px;
+  background: #ffffff0d;
+  border: 1px solid #475569;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 24px;
+}
+
+.cliente-card h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.cliente-marca {
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.cliente-card h2 {
+  margin: 35px 0 10px;
+  font-size: 25px;
+}
+
+.cliente-subtitle {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.cliente-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.cliente-form label {
+  font-size: 14px;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.cliente-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff08;
+  border: 1px solid #475569;
+  border-radius: 14px;
+  padding: 15px;
+  margin-top: 8px;
+  min-height: 55px;
+  color: #94a3b8;
+}
+
+.cliente-input:focus-within {
+  border-color: #e2e8f0;
+}
+
+.cliente-input input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.cliente-input input::placeholder {
+  color: #64748b;
+}
+
+.cliente-input button {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cliente-input svg {
+  flex-shrink: 0;
+}
+
+.cliente-btn-primary,
+.cliente-btn-secondary {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 50px;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cliente-btn-primary {
+  border: none;
+  background: #eeeeee;
+  color: #111827;
+  margin-top: 12px;
+}
+
+.cliente-btn-secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #64748b;
+}
+
+.cliente-btn-primary:disabled,
+.cliente-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cliente-cambiar {
+  margin-top: 28px;
+}
+
+.cliente-cambiar p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* MI CUENTA */
+
+.cliente-perfil {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 20px;
+  margin-top: 18px;
+  border: 1px solid #374151;
+  background: #ffffff05;
+  border-radius: 16px;
+}
+
+.cliente-perfil small {
+  display: block;
+  color: #94a3b8;
+  margin-bottom: 5px;
+}
+
+.cliente-perfil strong {
+  display: block;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.cliente-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.cliente-opciones button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  background: #ffffff08;
+  border: 1px solid #374151;
+  border-radius: 14px;
+  color: white;
+  font-size: 15px;
+  font-family: inherit;
+  padding: 18px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.cliente-opciones button span {
+  flex: 1;
+}
+
+.cliente-opciones .cliente-salir {
+  color: #fca5a5;
+}
+
+@media (max-width: 480px) {
+
+  .cliente-page {
+    padding: 85px 22px 35px;
+    align-items: flex-start;
+  }
+
+  .cliente-card h1 {
+    font-size: 26px;
+  }
+
+  .cliente-card h2 {
+    font-size: 23px;
+    margin-top: 28px;
+  }
+
+  .cliente-logo {
+    width: 65px;
+    height: 65px;
+  }
+
+  .cliente-form {
+    gap: 16px;
+  }
+
+}
